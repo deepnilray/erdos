@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/runner/work/erdos/erdos/winter2026/03_frontier/giant_impacts/flash/pilot.py", line 102, in <module>
+    main()
+  File "/home/runner/work/erdos/erdos/winter2026/03_frontier/giant_impacts/flash/pilot.py", line 57, in main
+    url = BULK + files[i]; local = "/tmp/pilot.parquet"
+                 ~~~~~^^^
+IndexError: list index out of range
