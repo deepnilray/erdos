@@ -1,5 +1,19 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-05, later (Claude, interactive): larger real-star null around candidate 1
+Verdict: candidate 1 holds as the clearest flash-shaped event of its size in this sample, but its flash SCORE alone is not unique.
+- VERIFIED (dr4_check/cloud/null.py; results_cloud/flash_null_region_cand1.csv): 604 other main-sequence stars, G 12.5-14.5,
+  BP-RP 0.8-2, from 7 bulk files around the target (short of the 1,000 aimed at). Score > 30: 18 forward, 17 time-reversed;
+  > 30000: 4 and 4. So no useful threshold follows from score alone. Two stars score above the candidate (A = 0.76 and 0.46,
+  far outside a 1-10 % flash).
+- VERIFIED: no other star with A 0.05-0.2, score > 500 and reversed score < 10 % of forward starts in the window of the
+  event (t0 3070-3100 d). Two such stars exist at other dates with scores near 3000.
+- VERIFIED: at the 2018.447 transits, 258 other stars have data; scatter (MAD sd) 0.002 mag; two are brighter than -0.1 mag,
+  both with zero or negative flash score (ordinary large variables).
+- Competition: one web and one alphaXiv search found no announced DR4 flash search or report of this star. The Bristol group
+  (arXiv:2606.26026, 2610.08273) works on this signal. 2610.08273 was not read in full. Not proof that nobody is on it.
+Exact next step: independent 2018 photometry for MJD 58260-58400, then a spectrum; ask a supervisor before contacting anyone.
+
 ## 2026-12-05 (Claude): one-file DR4 flash pilot and real-data null: NOT READY for the full run
 Verdict: the pipeline runs on GitHub, but the threshold of 30 (from simulations) FAILS on real DR4 data: 5 of 121 stars pass
 forward and 5 of 121 pass on time-reversed light curves (the null), about 4 % each. At threshold 500 it is still 3 and 3.
