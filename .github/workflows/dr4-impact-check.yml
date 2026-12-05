@@ -1,0 +1,38 @@
+name: dr4-impact-check
+on:
+  push:
+    branches: [claude/winter-2026-plan]
+    paths: ["winter2026/03_frontier/giant_impacts/dr4_check/**"]
+  workflow_dispatch:
+concurrency:
+  group: dr4-impact-check
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  check:
+    # commits of results carry [skip ci]; a results-only push also never matches the paths filter loop
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: winter2026/03_frontier/giant_impacts/dr4_check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy pandas matplotlib requests pyarrow fsspec aiohttp pytest
+      - name: unit tests of the change statistic
+        run: python -m pytest -q tests
+      - name: DR4 check (J060000 control runs first)
+        run: python -u dr4check.py 2>&1 | tee results/run.log
+      - name: commit results
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add winter2026/03_frontier/giant_impacts/dr4_check/results
+          git commit -m "dr4_check: results of run ${{ github.run_id }} [skip ci]
+
+          Co-Authored-By: Claude <noreply@anthropic.com>" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin claude/winter-2026-plan && git push origin HEAD:claude/winter-2026-plan && break; sleep 5; done
