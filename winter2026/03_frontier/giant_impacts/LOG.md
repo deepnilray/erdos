@@ -1,5 +1,16 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-05, 20:45 UTC (Claude, interactive): candidate 1 step re-judged against the star's own variability
+Verdict: the optical STEP survives; the earlier "z = -26" overstated it and is withdrawn.
+- VERIFIED (dr4_check/cloud/restat.py; results_cloud/cand1_restat.txt): one median per visit, 41 before and 19 after 2018.4:
+  step -0.042 mag, bootstrap error 0.0044-0.0053 for blocks of one visit to 1 yr (about 8-9 times the error; few blocks at 1 yr).
+  19/19 later visits are brighter than the brightest earlier one (-0.009). No window inside the pre-onset data differs by
+  more than 0.012 mag from the rest.
+- Limit: the 0.14 mag spike is ONE visit (3 transits in 6 h), so it does not meet a ">= 4 epochs from >= 2 visits" rule.
+  The bootstrap cannot test variability on timescales longer than the 3.8 yr baseline.
+- Not done: the timed-out NSS tables, new prior-art search.
+Exact next step: rerun the NSS queries; explain the post-event astrometric scatter; spectrum.
+
 ## 2026-12-05, night (Claude): independent adversarial review of the candidate 1 brightening
 Verdict: it SURVIVES the instrumental and blend attacks; whether it is unusual for this kind of star is UNCLEAR.
 - Review code written by a separate agent told not to read the earlier DR4 analysis (review/; run 47560834843, success).

@@ -1,0 +1,11 @@
+transits 104 visits 60 pre 41 post 19
+step (visit medians) -0.0418; pre sd 0.0122 robust sd 0.0081
+brightest pre visit -0.0088; faintest +0.0647; post visits brighter than brightest pre: 19/19
+bootstrap block 0 yr: blocks 41/19 se 0.0044 step/se -9.4 99% [-0.0524,-0.0325]
+bootstrap block 0.25 yr: blocks 15/7 se 0.0051 step/se -8.2 99% [-0.0527,-0.0317]
+bootstrap block 0.5 yr: blocks 8/4 se 0.0053 step/se -7.9 99% [-0.0527,-0.0317]
+bootstrap block 1.0 yr: blocks 4/2 se 0.0045 step/se -9.2 99% [-0.0483,-0.0328]
+pre-onset windows 0.5 yr: n 35 (overlapping) most negative -0.0077 max abs 0.0119
+pre-onset windows 1.0 yr: n 29 (overlapping) most negative -0.0058 max abs 0.0096
+pre-onset windows 1.6 yr: n 22 (overlapping) most negative -0.0033 max abs 0.0060
+spike transits 3 span h 6.0 [-0.141, -0.144, -0.14]
