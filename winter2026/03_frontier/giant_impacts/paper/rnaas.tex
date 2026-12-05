@@ -1,0 +1,83 @@
+\documentclass[RNAAS]{aastex631}
+\usepackage{amsmath}
+\begin{document}
+\title{An Optical Brightening at the Onset of a Mid-infrared Outburst in Gaia DR3 5792808347020475136}
+\author{Deepnil Ray}
+\affiliation{Ashoka University}
+
+\begin{abstract}
+\textbf{Draft, not submitted. This object is a candidate, not a discovery.} No spectrum has been taken, and the cause of the event is unknown.
+The K dwarf Gaia DR3 5792808347020475136 brightened by 0.41\,mag at 4.6\,$\mu$m in 2018 and stayed bright through 2024.
+Gaia DR4 epoch photometry shows a grey optical brightening of 0.14\,mag in $G$ at 2018.447, inside the interval in which the
+infrared rise began. A weaker excess of about 0.02--0.05\,mag lasted to the end of the DR4 series at 2020.0. We find no
+significant companion signal in the DR4 data. A giant impact between planetary bodies is one possible explanation, which we
+cannot yet separate from several others.
+\end{abstract}
+
+\section{Introduction}
+Giant impacts can leave a hot, extended remnant and dust that may be seen around other stars. A well-known candidate
+afterglow is ASASSN-21qj \citep{kenworthy,marshall}. Simulations predict a sudden optical and near-infrared brightening
+followed by gradual dimming, with initial remnant luminosities of $5\times10^{-5}$ to $0.1\,L_\odot$ and timescales of
+1--2000\,d \citep{tanna}; the same work anticipates 0--14 terrestrial giant impacts in Gaia DR4 epoch photometry. Early
+emission from hot unbound ejecta may also be observable \citep{taylor}. Here we report one star that was selected from its
+infrared light curve before the DR4 epoch photometry was available.
+
+\section{Selection and infrared event}
+The star was found in a search of 2014--2024 NEOWISE light curves of 699\,341 Gaia DR3 main-sequence stars within 250\,pc,
+of which 611\,091 had usable data. The search requires a W2 brightening over the 2014--2015 baseline that exceeds the W1
+brightening by more than 0.05\,mag, lasts at least two consecutive visits and scores above 8. It recovered ASASSN-21qj at
+rank 1. A completeness test on 1723 real light curves gave no false positives.
+
+The star is at RA $220.96632^\circ$, Dec $-76.19612^\circ$, with $G=13.52$, $G_{\rm BP}-G_{\rm RP}=1.29$, DR4 parallax $4.003\pm0.007$\,mas and proper motion $(-22.17,-13.44)$\,mas\,yr$^{-1}$, DR3 $T_{\rm eff}=4774$\,K and $\log g=4.58$, and a DR4 rotation period of 3.5--4.5\,d. AllWISE (2010) gives W1, W2, W3 $=11.19$, 11.24, $11.02\pm0.10$ and a W4 upper limit.
+
+W2 was flat at 11.24--11.27 from 2014 to early 2018. It rose by 0.41\,mag (46\% in flux) between MJD 58178--58186 and MJD
+58341, while W1 rose by 0.21\,mag. The W1$-$W2 colour changed from $-0.06$ to $+0.15$, and the star remained on a plateau to
+2024. A single blackbody fitted to the excess gives about 1100\,K (960--1240\,K), assuming one dust component. A comparison
+with 135 nearby stars and a centroid test support the change being in this source.
+
+\section{Gaia DR4 photometry}
+\begin{figure}[ht!]\centering\includegraphics[width=\linewidth]{fig_g.pdf}
+\caption{Gaia DR4 $G$ transits relative to comparison stars, minus the pre-event median. Brighter is up.}\end{figure}
+We compared 104 $G$ transits with 50 comparison stars; a control star with a known dimming was recovered by the same method.
+The visit at 2018.384 (MJD 58259) is normal. Three transits within 6\,h at 2018.447 (MJD 58282) are brighter by 0.141\,mag
+in $G$, 0.147 in $G_{\rm BP}$ and 0.141 in $G_{\rm RP}$. The excess fell to about 0.045\,mag by late 2018 and was about
+0.02--0.05\,mag through 2019. Splitting the series at 2018.4 gives $\Delta G=-0.040\pm0.003$\,mag ($26\sigma$ against the
+comparisons) and $\Delta(G_{\rm BP}-G_{\rm RP})=0.000\pm0.002$. The baseline scatter is 0.011\,mag, including one faint
+transit at $+0.065$\,mag in 2015.
+
+A flash-shaped model (sharp rise, exponential decay) fits an amplitude of 0.115 and a decay time of 208\,d. Its score is far
+above that of the 50 comparisons. In a wider sample of 604 stars, two score higher, both with much larger amplitudes (0.76
+and 0.46), so the score alone is not unique.
+
+\section{Checks: blend, companion, instrument}
+Quality flags and CCD-level fluxes pass, with all astrometric-field CCDs showing about $-0.14$\,mag. None of 612 comparison stars (457 non-variable) shows the step, and same-CCD stars are flat. Four baseline transits at matching scan angles are flat. No Gaia source lies within $6.9''$, and a $G=9.6$ star at $32.5''$ is flat. The photocentre offset of the new light is $-1.1\pm0.5$, $-0.5\pm0.2$\,mas ($p=0.035$), a marginal hint. TESS sectors 12, 38 and 39 show no dips above about 3\%. ASAS-SN agrees only partly: two cameras brighten after mid-2018, while a third does not and is 0.01--0.02\,mag fainter in 2019. The along-scan astrometric scatter rises from 0.033 to 0.065\,mas after the event, which is unexplained. One of 39 solar-like variable comparisons has a visit at least as bright; it has not been examined.
+
+No non-single-star solution appeared in the DR4 tables that responded; three table queries timed out. RUWE is 1.027, and a
+five-parameter fit to 98 epoch-astrometry transits shows no significant acceleration or periodic wobble. Injected wobbles of
+0.03--0.05\,mas with periods of 100--1500\,d are recovered at least 90\% of the time. For an assumed $0.8\,M_\odot$ primary
+and a dark companion near 500\,d, this disfavours masses above roughly 10 Jupiter masses. Radial velocities from 31 valid
+transits show mild excess scatter (reduced $\chi^2=1.5$) and no trend, and exclude little beyond variations of tens of
+km\,s$^{-1}$. One flagged outlier of $+529$\,km\,s$^{-1}$ falls at the event; a similar one of $-507$\,km\,s$^{-1}$ occurs at
+an unrelated date. A separate review with pre-set attack criteria reproduced the step; it used the same Gaia data and a
+related AI model, so it is not an independent confirmation.
+
+\section{Interpretation and next observations}
+The data do not decide the cause. Conjectured possibilities include a giant impact (remnant emission or scattered light, with warm dust), an accretion outburst of a young or interacting star, planet engulfment, an outburst of a close companion, and a change in stellar activity.
+
+Any model must explain both the grey optical change and the long infrared plateau after a fast-fading optical peak. The most
+useful next step is a spectrum covering Li\,I 6708\,\AA\ and H$\alpha$, with a radial velocity and a check for double lines.
+Independently reduced ground photometry for MJD 58260--58400 would test the optical event.
+
+\section*{Data and AI use}
+This work uses NEOWISE, AllWISE, Gaia DR3 and DR4 (\url{https://gea.esac.esa.int/archive/}; DR4 papers arXiv:2612.06191 and
+arXiv:2612.03167), ASAS-SN and TESS. Code: \url{https://github.com/deepnilray/erdos}, branch
+\texttt{claude/winter-2026-plan}. Claude (Anthropic) wrote and ran much of the analysis code, ran the adversarial review and
+drafted this text. The author is responsible for checking every number and claim before submission.
+
+\begin{thebibliography}{9}
+\bibitem[Kenworthy et al.(2023)]{kenworthy} Kenworthy et al. 2023, Nature, 622, 251 (arXiv:2310.08360)
+\bibitem[Marshall et al.(2023)]{marshall} Marshall et al. 2023, arXiv:2309.16969
+\bibitem[Tanna et al.(2026)]{tanna} Tanna et al. 2026, arXiv:2606.26026
+\bibitem[Taylor et al.(2026)]{taylor} Taylor et al. 2026, arXiv:2610.08273
+\end{thebibliography}
+\end{document}
