@@ -1,0 +1,33 @@
+===  cand2
+TAP failed: SELECT * FROM gaiadr4.vari_summary WHERE source_id=5808318474663998464 <VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Job timeout/aborted.
+</INFO>
+<INFO name="HttpErrorCode" value="408"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>
+
+comp radius deg 1
+comparison stars: 50
+target epochs (rows): 154
+                                                                            0
+name                                                                    cand2
+n_epochs_G                                                                154
+n_before                                                                   57
+n_after                                                                    97
+dG                                                                   0.004065
+dG_err                                                               0.001917
+z_dG                                                                 1.150282
+z_dG_mad                                                             9.679425
+dcol                                                                 0.001747
+z_dcol                                                               1.034659
+largest_dim_G                                                         0.03068
+largest_brightening_G                                               -0.017887
+verdict_G                                                             nothing
+dr4_nss_tables         vari_rotation_modulation(1 row);spurious_signal(1 row)
+dr3_nss_tables                                                           none
+split_year                                                           2017.321
+dr4_ruwe                                                             0.995112
+dr3_ruwe                                                             1.029108

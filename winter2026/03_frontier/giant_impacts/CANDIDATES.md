@@ -1,4 +1,12 @@
-# Giant-impact afterglow candidates (updated 2026-11-20)
+# Giant-impact afterglow candidates (updated 2026-12-05)
+
+Gaia DR4 (2026-12-05, details at the top of LOG.md): all three field stars remain CANDIDATES.
+- Candidate 1 (5792808347020475136): VERIFIED grey optical brightening, 0.14 mag on 2018-06-13, 0.03-0.05 mag to 2020.0; no dimming;
+  no companion signal in astrometry; RV only weakly constraining. Cause CONJECTURED (impact flash is one option among several).
+- J060000: VERIFIED DR4 control fired (2019 dimming, dG +0.12); no companion signal.
+- Candidate 2: VERIFIED no event before 2020.0; no companion signal. Still ambiguous.
+- ASASSN-21qj: no change by the preset rule; a 1.8 % flash-like fit is CONJECTURED.
+- Spectroscopy is open for all; nothing here is a discovery.
 
 Verdict for the infrared events: CANDIDATE for both Gaia field stars and J060000. OCCUPIED for the ASASSN-21qj control.
 J060000's optical fade is OCCUPIED. SIMBAD and ADS controls fired. VizieR returned usable rows alongside backend errors.

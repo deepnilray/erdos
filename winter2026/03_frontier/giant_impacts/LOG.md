@@ -1,5 +1,87 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-05 (Claude, scheduled run): Gaia DR4 test of the candidates
+Verdict: candidate 1 shows NO optical dimming and NO companion signal, but it BRIGHTENED in the optical: G 0.14 mag brighter on
+2018-06-13, inside the infrared rise, then a 0.03-0.05 mag excess to the end of DR4 (2020.0). The J060000 control fired.
+Candidate 1 stays a CANDIDATE: the brightening is new information that a plain "dust only" picture did not predict.
+
+Worst news first:
+- VERIFIED: candidate 1 is not "optically unchanged". The earlier ~3 % limit (ASAS-SN, TESS) concerned dimming; vet2 had seen
+  -0.05 to -0.06 mag in two ASAS-SN cameras. Its cause is open (CONJECTURED options: impact flash or dust-scattered starlight;
+  accretion outburst of a young or interacting star; planet engulfment; a close companion's outburst; activity change).
+- ASAS-SN only partly agrees: cameras bf and bn are brighter after June 2018 (bf -0.065 +- 0.020 at MJD 58290-58310), camera bj
+  shows no clear brightening and is 0.01-0.02 mag FAINTER in 2019, against Gaia's 0.03-0.05 mag brighter.
+- RVS is uninformative about the event: the transit at 2018.4466 has one RV of +529 km/s flagged as an outlier (another such
+  outlier, -507 km/s, falls at an unrelated date), and G_RVS (scatter ~0.2 mag) cannot test a 0.14 mag change.
+- Far search: the coordinates in the final branches impacts-far-0..3 candidates.csv / hunt_log.txt are WRONG (details below).
+
+### Candidate 1 (Gaia DR4 5792808347020475136, same ID as DR3, 0.04" from the target position)
+- VERIFIED (50 comparison stars; J060000 control fired). 104 G transits. Split 2018.4 +- 0.2: dG = -0.040 +- 0.003 (z = -26),
+  dBP = -0.037, dRP = -0.040, d(BP-RP) = -0.000 +- 0.002 (grey).
+- VERIFIED, light curve (G minus pre-event median): 2018.384 (MJD 58259) -0.00; 2018.447 (MJD 58282) -0.141, three transits over
+  6 h, same in BP and RP; 2018.570 -0.09, -0.08; 2018.66 -0.04; late 2018 -0.047; 2019.2-2020.0 -0.030 to -0.034. The same
+  transits in the comparison stars: median -0.0002 mag, star-to-star sd 0.005. NEOWISE was quiet at MJD 58178-58186 and up by
+  MJD 58341, so the optical onset (MJD 58259-58282) falls inside the infrared bracket.
+- VERIFIED: the repo flash detector (flash.py) scores 90736 (A 0.115, tau 208 d); the 50 comparison stars max 29.8, median 0
+  (threshold 30). This is a 50-star real-data null only, not the null test that sets the survey threshold.
+- Companion: no DR4 non-single-star row in the tables that answered; RUWE 1.022 (DR3) -> 1.027 (DR4), excess noise 0 -> 0.015 mas.
+  VERIFIED, own 5-parameter fit of 98 epoch-astrometry transits (recovers the catalogue parallax, 4.004 mas): acceleration
+  dchi2 3.9 (2 dof), best wobble period FAP 0.28; injected sinusoids of 0.03-0.05 mas (P 100-1500 d) are recovered >= 90 %.
+  CONJECTURED mass reading (0.8 Msun primary, dark companion, P ~500 d): above roughly 10 Jupiter masses is disfavoured.
+- RV: 31 valid non-outlier transits, chi2/dof 1.5 (mild excess), sd 11 km/s with median error 8 km/s, slope -0.35 +- 0.74
+  km/s/yr; DR4 mean 0.2 +- 1.2 km/s. Only large (tens of km/s) variations are disfavoured (CONJECTURED).
+- Blend: VERIFIED no Gaia source within 6.9" (G 18.5 at 6.9", G 16.4 at 7.9"). Photocentre offset of the new light (regressor =
+  excess flux fraction): -1.1 +- 0.5, -0.5 +- 0.2 mas (dchi2 6.7, p 0.035): not significant; a source more than a few mas away
+  is disfavoured. A step at 2018.4 gives dRA* -0.05 +- 0.02 mas (same data, not independent). Watch this ~2 sigma hint.
+- Other DR4 products: classified SOLARLIKE (p 0.99); rotation 3.5-4.5 d, with the pipeline fitting the outburst segment as
+  large spot amplitude; no science alert.
+- Literature: one web search on the ID found nothing relevant; SIMBAD/ADS were not repeated today. Spectrum check still open.
+
+### J060000 (control): fired
+- VERIFIED: dG = +0.117 +- 0.032 after 2019.78 (only 6 transits; z = +19.7 against 49 comparisons; the parallel dr4-impact-check
+  run, with a different comparison set, gives z = +34). d(BP-RP) = +0.100 +- 0.025 (dust expectation 0.061). Largest 30-day dip
+  0.17 mag at 2020.02. flash.py score 0.
+- No companion signal: RUWE 1.019 -> 1.019; astrometry accel dchi2 1.9, wobble FAP 0.28 (limit ~0.05 mas); RV 43 transits
+  constant (chi2/dof 0.88, mean 1.4 km/s). DR4 variability class is ECL, but it has no vari_eclipsing_binary row.
+
+### Candidate 2: no event before 2020.0
+- VERIFIED: 154 G transits, mid-time split dG = +0.004 +- 0.002, z = 1.2 (classical; MAD-based 9.7), nothing by the preset rule;
+  largest 30-day dip 0.031 mag. Season medians wander 11.92-11.95 (activity cycle ~999 d in DR4 rotation table), so the
+  0.02-0.04 mag optical brightening of 2021 is comparable to its earlier range (CONJECTURED: activity).
+- No companion signal: RUWE 1.029 -> 0.995; accel dchi2 1.8, wobble FAP 0.81 (limit ~0.03 mas); RV 68 transits chi2/dof 1.2.
+
+### ASASSN-21qj (control for a quiet DR4 window)
+- By the preset rule: nothing (dG = -0.014 +- 0.003, classical z = -1.8; MAD-based z = -19, so the comparisons have outliers).
+- CONJECTURED, worth a test: flash.py scores 1130 (A 0.018, tau ~900 d, onset 2018.22, near the infrared rise at MJD 58227).
+  It has no null of its own comparison stars yet; do not quote it as a detection.
+- RUWE 1.104 -> 0.992; NSS rows are nss_multiplicity / optical_pair (the known 3.7" neighbour). Astrometry flat. RV is noisy
+  (23 valid transits, chi2/dof 2.3).
+
+### Far search (250-500 pc)
+- All four shards report REMAINING 0 (run 45202182523, 23 Nov); 3,083,327 unique uids in scores.csv against a stated pool of
+  3,303,105. Coverage is NOT verified: the final run rebuilt a pool of only 2,406,166 rows (failed Gaia strips), and uid is a row
+  index. VERIFIED mismatch: for all five non-control hits, the position in candidates.csv differs from the one at which vet2
+  reproduced the stored score. Use the vet2 positions. Fix: key the pool and scores by Gaia source_id.
+- Score > 8, reddening > 0.05, >= 2 visits (excluding the ASASSN-21qj control, score 38.0), with vet2 positions:
+  | uid | RA, Dec | score | reddening | visits | vet2 |
+  |---|---|---|---|---|---|
+  | 1991772 | 85.628, -8.549 | 40.6 | 0.18 | 6 | killed: young star (Orion) |
+  | 1918148 | 82.660, -5.429 | 14.5 | 0.16 | 3 | killed: young star V538 Ori |
+  | 1090282 | 281.809, +19.666 | 12.8 | 0.11 | 5 | killed: blend and centroid jump |
+  | 2015396 | 221.651, +31.179 (Gaia DR3 1283261877869284096) | 11.0 | 0.31 | 2 | survivor, but SIMBAD blazar candidate BWE 1444+3123 at 0.9", optical brightening: not a clean candidate |
+  | 1894418 | 86.122, -1.371 | 9.6 | 0.53 | 5 | killed: young star Haro 5-94 |
+
+### Method and deviations
+DR4 public: VERIFIED (ESA TAP schema gaiadr4; bulk CDN). Epoch photometry, epoch astrometry (G<16 golden sample) and RVS epoch
+parameters came from the bulk repository (the DataLink server closed the connection). Code and deviations: dr4_check/cloud/;
+outputs, light-curve + NEOWISE plots, RVs and astrometric residuals: dr4_check/results_cloud/. A parallel dr4-impact-check
+workflow writes dr4_check/results/; it was left running.
+
+### Exact next step
+Test candidate 1's June 2018 flash independently: pull ASAS-SN image-subtraction (and any other 2018 southern survey) photometry
+for MJD 58260-58400, and run flash.py on >= 1,000 real DR4 stars of the same G and sky region (and on ASASSN-21qj's own
+comparisons). In parallel, obtain a high-resolution spectrum (Li 6708, H-alpha, RV, line doubling).
+
 ## 2026-12-05 (Claude): prior-art check three days after Gaia DR4
 Verdict: NOT DONE and NOT ANNOUNCED, as far as this short search sees: no paper or announcement of a DR4 search for
 planetary-collision flashes or afterglows, and none of a DR4 aperiodic-dipper search on main-sequence stars. Recommendation:

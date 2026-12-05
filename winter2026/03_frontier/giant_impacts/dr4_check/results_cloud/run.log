@@ -1,0 +1,54 @@
+===  J060000
+comp radius deg 2
+comparison stars: 50
+target epochs (rows): 98
+===  cand1
+TAP failed: SELECT * FROM gaiadr4.vari_summary WHERE source_id=5792808347020475136 <VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Job timeout/aborted.
+</INFO>
+<INFO name="HttpErrorCode" value="408"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>
+
+comp radius deg 0.5
+comparison stars: 50
+target epochs (rows): 105
+===  cand2
+comp radius deg 1
+comparison stars: 50
+target epochs (rows): 154
+Traceback (most recent call last):
+  File "/home/claude/erdos/winter2026/03_frontier/giant_impacts/dr4_check/dr4check.py", line 292, in main
+    r = run_target(n, TARGETS[n])
+  File "/home/claude/erdos/winter2026/03_frontier/giant_impacts/dr4_check/dr4check.py", line 269, in run_target
+    row = dict(name=name, variant=var, role=cfg["role"], dr3_id=cfg["dr3"], dr4_id=d4, dr4_id_via=how, split_year=round(t0, 3), gap_halfwidth=cfg["hw"],
+                                                                                                                  ~~~~~^^^^^^^
+TypeError: type NoneType doesn't define __round__ method
+===  ASASSN-21qj
+comp radius deg 0.5
+comparison stars: 50
+target epochs (rows): 92
+J060000 control fired: True
+                                 0            2            4
+name                       J060000        cand1  ASASSN-21qj
+n_epochs_G                      98          104           92
+n_before                        92           60           57
+n_after                          6           34           31
+dG                        0.117376    -0.039579    -0.013631
+dG_err                     0.03204     0.002825     0.002599
+z_dG                     19.655613   -26.459598    -1.831188
+z_dG_std                 19.655613   -26.459598    -1.831188
+z_dG_mad                 63.744541   -71.317479   -18.702521
+dBP                       0.206399    -0.037373    -0.011186
+dRP                        0.10653     -0.03955    -0.011631
+dcol                      0.099539     -0.00032     0.000106
+dcol_expected_if_dust     0.061035    -0.020581    -0.007088
+z_dcol                   14.943076    -0.610524     0.035729
+largest_dim_G             0.174121     0.018625     0.009984
+largest_dim_year       2020.016679  2015.533719  2016.216088
+z_largest_dim            11.782666     0.438023    -0.026256
+n_comp                          49           50           50
+verdict_G                  dimming  brightening      nothing
