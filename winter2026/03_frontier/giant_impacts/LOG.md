@@ -1,5 +1,35 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-05 (Claude): prior-art check three days after Gaia DR4
+Verdict: NOT DONE and NOT ANNOUNCED, as far as this short search sees: no paper or announcement of a DR4 search for
+planetary-collision flashes or afterglows, and none of a DR4 aperiodic-dipper search on main-sequence stars. Recommendation:
+RUN our own flash search, after the real-data null test. This is not proof that no group is working on it.
+
+Searched (5 Dec): arXiv via alphaXiv discovery (three queries, from 20 Nov / 1 Dec) and web search (five queries). ADS was NOT
+queried directly. Abstracts and titles, except the parts noted below; the DR4 variability papers were not read in full.
+
+- Tanna, Lock, Bonsor, Hodgkin & Clarke, [arXiv:2606.26026](https://arxiv.org/abs/2606.26026): defines the signal and says DR4
+  could reveal impacts (0-13 in one section, 0-5 in another). The page read states no search plan. The authors are the obvious
+  competitors; no DR4 follow-up by them appeared.
+- DR4 content paper, [arXiv:2612.06191](https://arxiv.org/abs/2612.06191): epoch photometry for practically all 2.8 billion
+  sources. Pages read (first 200,000 of about 246,000 characters, by an extraction tool): no impact or dipper search seen.
+  Note: the published G time series is the raw one; the variability pipeline's version needs the `vari_epoch_flags` table.
+- Nearest DR4 variability work, none of it this search: general variability detection
+  [2612.05842](https://arxiv.org/abs/2612.05842), supervised classification [2612.02893](https://arxiv.org/abs/2612.02893),
+  young stellar objects [2612.03491](https://arxiv.org/abs/2612.03491), magnetic activity
+  [2612.02744](https://arxiv.org/abs/2612.02744), transiting planets [2612.03385](https://arxiv.org/abs/2612.03385).
+- Dippers: the latest systematic main-sequence search found is ZTF, not DR4
+  ([arXiv:2508.03964](https://arxiv.org/abs/2508.03964)). Nothing new on DR4 from Tzanidakis or Davenport appeared.
+
+Run estimate (ESTIMATE, not measured on GitHub): flash.py takes 12-17 ms per star per core here (synthetic light curves, 90-135
+transits). For an ASSUMED 50-100 million stars to 2 kpc, scoring is about 200-450 core-hours, or 3-6 h on 20 four-core runners.
+Reading the bulk epoch files probably dominates, because the whole table must be streamed; its size was not checked
+(ASSUMED order 10 TB for the needed columns). Plan on 1-3 days wall time in resumable shards under the 6 h job limit. First run
+a one-file pilot to measure read speed, star count and false alarms.
+
+Before the full run: the real-data null test of flash.py has no entry here yet; it sets the threshold (30 comes from simulations
+only). The two `dr4-impact-check` runs seen in progress today were left alone; no results folder was in the branch at this check.
+
 ## 2026-11-23 (Claude): flash detector for Gaia DR4 built; DR4-day run scheduled
 Verdict: flash/flash.py VALIDATED on simulated Gaia-cadence light curves (0 of 6,000 nulls near threshold; >= 1 % flashes with
 tau >= 300 d recovered at G <= 15, >= 5 % at G 17; blind to tau of a few days). See flash/README.md. Far search about 86 % done
