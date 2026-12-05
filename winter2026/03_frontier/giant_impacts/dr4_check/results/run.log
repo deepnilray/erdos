@@ -1,13 +1,13 @@
 ===  J060000
-TAP failed: SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=2891196718939580672 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
 TAP failed: SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id=2891196718939580672 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=2891196718939580672 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
 TAP failed: SELECT * FROM gaiadr4.nss_epoch_flags WHERE source_id=2891196718939580672 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
 comparison stars: 50
 row groups read: 2
 target epochs (rows): 98
 ===  cand1
-TAP failed:TAP failed: SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id=5792808347020475136  SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=5792808347020475136HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
- HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id=5792808347020475136 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=5792808347020475136 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
 TAP failed: SELECT * FROM gaiadr4.nss_epoch_flags WHERE source_id=5792808347020475136 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
 comparison stars: 50
 row groups read: 4
@@ -20,8 +20,8 @@ comparison stars: 50
 row groups read: 7
 target epochs (rows): 154
 ===  ASASSN-21qj
-TAP failed: SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id=5539970601632026752 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
 TAP failed: SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=5539970601632026752 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id=5539970601632026752 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
 TAP failed: SELECT * FROM gaiadr4.nss_epoch_flags WHERE source_id=5539970601632026752 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
 comparison stars: 50
 row groups read: 5
