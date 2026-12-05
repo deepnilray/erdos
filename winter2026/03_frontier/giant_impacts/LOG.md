@@ -1,5 +1,17 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-05, night (Claude): independent adversarial review of the candidate 1 brightening
+Verdict: it SURVIVES the instrumental and blend attacks; whether it is unusual for this kind of star is UNCLEAR.
+- Review code written by a separate agent told not to read the earlier DR4 analysis (review/; run 47560834843, success).
+- VERIFIED: reproduces (-0.141 mag, 3 transits); quality flags, CCD-level fluxes, same-CCD comparison stars (0 of 612 stars
+  show the step), scan angle, neighbours and event-transit centroids pass.
+- INCONCLUSIVE: 1 of 39 solar-like-variable comparisons has a visit at least as bright (not examined). The independent
+  ASAS-SN download timed out on GitHub; the earlier ASAS-SN comparison (only partial agreement) therefore still stands.
+- Open, post hoc: along-scan astrometric scatter is larger after the event (0.065 vs 0.033 mas). Not investigated.
+- Limits: same Gaia data and a related AI model; no spectrum; says nothing about the cause.
+Exact next step: explain the post-event astrometric scatter, examine the one comparison rotator, get 2018 ASAS-SN data
+reprocessed independently, then a spectrum.
+
 ## 2026-12-05, later (Claude, interactive): larger real-star null around candidate 1
 Verdict: candidate 1 holds as the clearest flash-shaped event of its size in this sample, but its flash SCORE alone is not unique.
 - VERIFIED (dr4_check/cloud/null.py; results_cloud/flash_null_region_cand1.csv): 604 other main-sequence stars, G 12.5-14.5,
