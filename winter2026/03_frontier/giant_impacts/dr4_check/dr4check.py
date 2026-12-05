@@ -10,7 +10,6 @@ OUT = os.path.join(HERE, "results"); os.makedirs(OUT, exist_ok=True)
 ARI = "https://gaia.ari.uni-heidelberg.de/tap/sync"
 ESA = "https://gea.esac.esa.int/tap-server/tap/sync"
 BULK = "https://gaia-dr4.eu-1.cdn77-storage.com/Gaia/gdr4/Photometry/EpochPhotometry/"
-LISTURL = "https://raw.githubusercontent.com/deepnilray/SearchChev/main/dr4_prediction/dr4_epoch_files.txt"
 N_COMP = 50
 THR = 3.0   # |z| threshold, fixed before any result was read
 # t0 = date splitting "before" from "after" (decimal year); hw = half-width of an excluded transition zone
@@ -47,10 +46,12 @@ COLS = ["source_id", "g_obs_time", "g_mag", "g_flux_over_error", "bp_obs_time", 
 
 
 def files():
+    """Bulk file list in source_id order (copied from SearchChev dr4_prediction/dr4_epoch_files.txt, which is not readable anonymously)."""
     global FILES
     if FILES is None:
-        txt = requests.get(LISTURL, timeout=120).text
-        FILES = [l.split("\t")[0].lstrip("./") for l in txt.splitlines() if l.strip()]
+        import gzip
+        FILES = [l.strip() for l in gzip.open(os.path.join(HERE, "dr4_epoch_files.txt.gz"), "rt") if l.strip()]
+        assert FILES[0].startswith("data/") and len(FILES) > 30000
     return FILES
 
 
@@ -110,11 +111,11 @@ def year(t):  # Gaia times: barycentric JD - 2455197.5 (J2010.0)
 
 def band_epochs(df, clean=False):
     """Per-band epoch tables. Rejections applied (README): R1 non-finite time or mag; R2 flux_over_error <= 0 or
-    non-finite. clean=True additionally drops transits with any transit_acq_flags / transit_proc_flags bit set
-    (sensitivity variant; bit meanings were not available to us). Error = 1.0857 / flux_over_error."""
+    non-finite. clean=True additionally keeps only transits with the star's modal transit_proc_flags value
+    (sensitivity variant; bit meanings were not available to us, and flag value 564 is carried by almost every transit). Error = 1.0857 / flux_over_error."""
     d = df
-    if clean:
-        d = d[(d.transit_acq_flags.fillna(0) == 0) & (d.transit_proc_flags.fillna(0) == 0)]
+    if clean:   # keep only transits whose transit_proc_flags equals this star's most common value (nearly all rows share one value)
+        d = d[d.transit_proc_flags == d.transit_proc_flags.mode().iloc[0]]
     out = {}
     for b in ("g", "bp", "rp"):
         x = d[[f"{b}_obs_time", f"{b}_mag", f"{b}_flux_over_error", "transit_proc_flags", "transit_acq_flags"]].copy()
@@ -183,13 +184,23 @@ def astro_info(dr3, d4):
     return info
 
 
+TOLS = [(0.5, 0.25), (0.75, 0.4), (1.0, 0.6), (1.5, 0.8)]   # (G, BP-RP) half-widths tried in order until >= N_COMP stars
+
+
 def comparison_stars(ra, dec, d4, g, bprp):
-    q = (f"SELECT TOP {N_COMP} source_id, phot_g_mean_mag, phot_bp_mean_mag-phot_rp_mean_mag AS bprp, "
-         f"DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',{ra},{dec})) AS dist FROM gaiadr4.gaia_source "
-         f"WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},0.5)) AND source_id<>{d4} "
-         f"AND phot_g_mean_mag BETWEEN {g - 0.5} AND {g + 0.5} AND phot_bp_mean_mag-phot_rp_mean_mag BETWEEN {bprp - 0.25} AND {bprp + 0.25} "
-         f"AND ruwe<1.4 AND phot_bp_n_obs>20 ORDER BY dist")
-    return tap(ARI, q)
+    best = None
+    for dg, dc in TOLS:
+        q = (f"SELECT TOP {N_COMP} source_id, phot_g_mean_mag, phot_bp_mean_mag-phot_rp_mean_mag AS bprp, "
+             f"DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',{ra},{dec})) AS dist FROM gaiadr4.gaia_source "
+             f"WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},0.5)) AND source_id<>{d4} "
+             f"AND phot_g_mean_mag BETWEEN {g - dg} AND {g + dg} AND phot_bp_mean_mag-phot_rp_mean_mag BETWEEN {bprp - dc} AND {bprp + dc} "
+             f"AND ruwe<1.4 AND phot_bp_n_obs>20 ORDER BY dist")
+        c = tap(ARI, q)
+        if c is not None and (best is None or len(c) > len(best[0])):
+            best = (c, f"G+-{dg},BP-RP+-{dc}")
+        if best is not None and len(best[0]) >= N_COMP:
+            break
+    return best if best else (None, "none")
 
 
 # ---------------- plotting ----------------
@@ -241,7 +252,7 @@ def run_target(name, cfg):
         return None
     info = astro_info(cfg["dr3"], d4)
     g0, bp0, rp0 = info.get("dr4_phot_g_mean_mag"), info.get("dr4_phot_bp_mean_mag"), info.get("dr4_phot_rp_mean_mag")
-    comps = comparison_stars(cfg["ra"], cfg["dec"], d4, g0, bp0 - rp0)
+    comps, ctol = comparison_stars(cfg["ra"], cfg["dec"], d4, g0, bp0 - rp0)
     cid = [] if comps is None else [int(s) for s in comps.source_id]
     print("comparison stars:", len(cid), flush=True)
     allx = fetch_bulk([d4] + cid)
@@ -277,7 +288,7 @@ def run_target(name, cfg):
                    dG=dG, dG_err=r["g"]["err"], dBP=r["bp"]["delta"], dBP_err=r["bp"]["err"], dRP=r["rp"]["delta"], dRP_err=r["rp"]["err"],
                    dcol=r["col"]["delta"], dcol_err=r["col"]["err"], dcol_expected_if_dust=exp_col,
                    z_dG=z["g"]["z"], z_dG_std=z["g"]["z_std"], z_dG_mad=z["g"]["z_mad"], z_dBP=z["bp"]["z"], z_dRP=z["rp"]["z"], z_dcol=z["col"]["z"],
-                   n_comp=z["g"]["n_ref"], comp_dG_mean=z["g"]["ref_mean"], comp_dG_sd=z["g"]["ref_sd"],
+                   n_comp=z["g"]["n_ref"], comp_tolerance=ctol, comp_dG_mean=z["g"]["ref_mean"], comp_dG_sd=z["g"]["ref_sd"],
                    largest_dim_G=r["g"]["dim"], largest_dim_year=r["g"]["dim_t"], largest_dim_nepochs=r["g"]["dim_n"], z_largest_dim=zd["z"],
                    largest_brightening_G=r["g"]["bright"], verdict_G=S.verdict(z["g"]["z"], THR), **info)
         rows[var] = row

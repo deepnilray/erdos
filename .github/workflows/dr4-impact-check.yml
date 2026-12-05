@@ -5,7 +5,7 @@ on:
     paths: ["winter2026/03_frontier/giant_impacts/dr4_check/**"]
   workflow_dispatch:
 concurrency:
-  group: dr4-impact-check-v2
+  group: dr4-impact-check-v3
   cancel-in-progress: false
 permissions:
   contents: write

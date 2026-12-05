@@ -14,7 +14,7 @@ Workflow: `.github/workflows/dr4-impact-check.yml` (runs pytest, then the check,
 * R2: epochs with flux_over_error null, non-finite or <= 0.
 * No sigma clipping, no magnitude cut. Every other epoch is used, each with its own error.
 * `transit_acq_flags` and `transit_proc_flags` are kept in the `*_lc.csv` files. The bulk files describe them only as "transit-level information"; we could not find a bit definition, so the main analysis (`variant = all`) does not reject on them.
-  Sensitivity variant `clean` drops every transit with any bit set in either flag; both variants are in `summary.csv`.
+  Sensitivity variant `clean` keeps only transits whose `transit_proc_flags` equals the star's most common value (nearly every transit carries the same value, e.g. 564 for J060000, so a zero-flag cut would remove everything); both variants are in `summary.csv`.
 
 ## Statistic
 * Before/after split at the IR onset date (`t0`, with an optional excluded transition zone of half-width `hw`): J060000 2019.78 (Oct 2019 optical onset), candidate 1 2018.4 +- 0.2 (W2 rise Mar-Aug 2018), ASASSN-21qj 2018.29 +- 0.15 (MJD 58227).
@@ -24,7 +24,7 @@ Workflow: `.github/workflows/dr4-impact-check.yml` (runs pytest, then the check,
 * Largest dimming episode: 30-day bins with >= 2 epochs, bin median minus the pre-split median; the largest positive value (fainter), its date and epoch count. The largest brightening is also tabulated.
 
 ## Calibration against matched comparison stars (removes Gaia scanning-law systematics)
-* For each target: the 50 nearest Gaia DR4 stars within 30 arcmin with G within +-0.5 mag and BP-RP within +-0.25 of the target, ruwe < 1.4, phot_bp_n_obs > 20 (stars with fewer than 20 epoch rows are dropped from the distribution).
+* For each target: the 50 nearest Gaia DR4 stars within 30 arcmin with G and BP-RP within +-0.5 and +-0.25 mag of the target (widened stepwise to +-0.75/0.4, +-1.0/0.6, +-1.5/0.8 only if fewer than 50 stars qualify; the tolerance used is in `comp_tolerance`), ruwe < 1.4, phot_bp_n_obs > 20 (stars with fewer than 20 epoch rows are dropped from the distribution).
 * The same code, split date and zone are applied to each. The target's change is converted to a z-score against the comparison distribution. Two are reported: classical (mean, sd) and robust (median, 1.4826 MAD). The verdict uses the one with the smaller magnitude. Same for colour and for the largest-dimming statistic.
 * Verdict thresholds, fixed before any result was read: z >= +3 dimming; z <= -3 brightening; otherwise nothing detected. The J060000 control must give dG > 0 and z >= +3 with this code before any candidate result is reported (`control_J060000_fired` in `summary.csv`).
 
