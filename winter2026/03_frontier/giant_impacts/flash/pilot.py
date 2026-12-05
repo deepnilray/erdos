@@ -51,7 +51,7 @@ def main():
     import fsspec, pyarrow.parquet as pq
     from multiprocessing import Pool
     os.makedirs(OUT, exist_ok=True); T0 = time.time()
-    files = [l.split("\t")[0].lstrip("./") for l in gzip.open(os.path.join(HERE, "..", "dr4_check", "dr4_epoch_files.txt.gz"), "rt") if l.strip()]
+    files = [l.strip() for l in gzip.open(os.path.join(HERE, "..", "dr4_check", "dr4_epoch_files.txt.gz"), "rt") if l.strip()]
     files = [f for f in files if f.endswith(".parquet")]
     i = int(sys.argv[1]) if len(sys.argv) > 1 else len(files) // 3
     url = BULK + files[i]; local = "/tmp/pilot.parquet"
