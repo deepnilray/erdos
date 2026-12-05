@@ -1,0 +1,49 @@
+===  J060000
+TAP failed: SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=2891196718939580672 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id=2891196718939580672 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_epoch_flags WHERE source_id=2891196718939580672 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+comparison stars: 50
+row groups read: 2
+target epochs (rows): 98
+===  cand1
+TAP failed:TAP failed: SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id=5792808347020475136  SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=5792808347020475136HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+ HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_epoch_flags WHERE source_id=5792808347020475136 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+comparison stars: 50
+row groups read: 4
+target epochs (rows): 105
+===  cand2
+TAP failed: SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=5808318474663998464 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id=5808318474663998464 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_epoch_flags WHERE source_id=5808318474663998464 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+comparison stars: 50
+row groups read: 7
+target epochs (rows): 154
+===  ASASSN-21qj
+TAP failed: SELECT * FROM gaiadr4.nss_multiplicity WHERE source_id=5539970601632026752 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_resolved_pair WHERE source_id=5539970601632026752 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+TAP failed: SELECT * FROM gaiadr4.nss_epoch_flags WHERE source_id=5539970601632026752 HTTPSConnectionPool(host='gaia.ari.uni-heidelberg.de', port=443): Read timed out. (read timeout=40)
+comparison stars: 50
+row groups read: 5
+target epochs (rows): 92
+J060000 control fired: True
+                                 0            2            4            6
+name                       J060000        cand1        cand2  ASASSN-21qj
+n_epochs_G                      98          104          154           92
+n_before                        92           60           57           57
+n_after                          6           34           97           31
+dG                        0.117376    -0.039579     0.004065    -0.013631
+dG_err                     0.03204     0.002825     0.001917     0.002599
+z_dG                     33.769923   -26.459598     1.416165    -1.831188
+z_dG_std                 33.769923   -26.459598     1.416165    -1.831188
+z_dG_mad                130.821778   -71.317479     9.166894   -18.702521
+dBP                       0.206399    -0.037373     0.005663    -0.011186
+dRP                        0.10653     -0.03955     0.002287    -0.011631
+dcol                      0.099539     -0.00032     0.001747     0.000106
+dcol_expected_if_dust     0.061035    -0.020581     0.002114    -0.007088
+z_dcol                   35.163857    -0.610524     1.465762     0.035729
+largest_dim_G             0.174121     0.018625      0.03068     0.009984
+largest_dim_year       2020.016679  2015.533719  2016.823939  2016.216088
+z_largest_dim            17.498045     0.438023     3.211922    -0.026256
+n_comp                          48           50           50           50
+verdict_G                  dimming  brightening      nothing      nothing
