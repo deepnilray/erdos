@@ -1,5 +1,16 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-05, 21:22 UTC (Claude): 40-file DR4 flash validation: GATE FAILED, full search not ready
+Verdict: with the pre-fixed rules the search is far too insensitive: recovery of injected 5 %, tau 300 d flashes is 3.3 %
+(needed >= 50 %). Cleaning transits did not fix it.
+- VERIFIED (run 47567554111; flash/validate_results/gate.json): 40/40 files, 38,197 stars. Threshold needed on even files for
+  <= 0.1 % reversed passes: 10,000. On odd files forward and reversed pass fractions are both 0.016 % (about 3 stars each):
+  no excess of flash-shaped over time-reversed events. Recovery: 1 %/300 d 0.3 %, 2 %/300 d 0.3 %, 5 %/30 d 0.7 %.
+- Candidate 1 (97/105 clean transits) passes: score 91,075, A 0.117. This is a re-test of a known star, not a blind find.
+- CONJECTURED cause: intrinsic stellar variability, which the flat-plus-sinusoid model does not absorb, sets the high threshold.
+Exact next step: redesign the score to scale by each star's own pre-onset scatter, fix a new gate, and validate on files
+not used here. No full run.
+
 ## 2026-12-05, 20:45 UTC (Claude, interactive): candidate 1 step re-judged against the star's own variability
 Verdict: the optical STEP survives; the earlier "z = -26" overstated it and is withdrawn.
 - VERIFIED (dr4_check/cloud/restat.py; results_cloud/cand1_restat.txt): one median per visit, 41 before and 19 after 2018.4:
