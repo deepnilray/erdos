@@ -176,6 +176,7 @@ def astro_info(dr3, d4):
         return f"{t}({len(n)} rows" + (f",{st}" if st != "" else "") + ")"
     with ThreadPoolExecutor(6) as ex:
         nss = [x for x in ex.map(q4, NSS4) if x]
+    info["dr4_nss_tables"] = ";".join(nss) if nss else "none (tables that timed out are listed as QUERY FAILED)"
     n3 = []
     for t in ("nss_two_body_orbit", "nss_acceleration_astro", "nss_non_linear_spectro", "nss_vim_fl"):
         n = tap(ESA, f"SELECT * FROM gaiadr3.{t} WHERE source_id={dr3}", tries=2, timeout=60)
@@ -269,7 +270,7 @@ def run_target(name, cfg):
             x = allx[allx.source_id == s]
             if len(x) < 20: continue
             rc, _ = analyse(x, cfg["t0"] if cfg["t0"] else t0, cfg["hw"], 0, clean)
-            cr.append(dict(source_id=s, **{f"d{b}": rc[b]["delta"] for b in ("g", "bp", "rp", "col")}, dim_g=rc["g"]["dim"], n_g=rc["g"]["n"],
+            cr.append(dict(source_id=s, **{f"d{b}": rc[b]["delta"] for b in ("g", "bp", "rp", "col")}, dim_g=rc["g"]["dim"], bright_g=rc["g"]["bright"], n_g=rc["g"]["n"],
                            n_before=rc["g"]["n_before"], n_after=rc["g"]["n_after"], med_g=rc["g"]["median"]))
         C = pd.DataFrame(cr)
         if var == "all":
@@ -278,6 +279,7 @@ def run_target(name, cfg):
                 columns={"t": "year", "m": "mag", "e": "mag_err", "proc": "transit_proc_flags", "acq": "transit_acq_flags"}).to_csv(os.path.join(OUT, f"{name}_lc.csv"), index=False)
         z = {k: S.zscore(r[k]["delta"], C[f"d{k}"] if len(C) else []) for k in ("g", "bp", "rp", "col")}
         zd = S.zscore(r["g"]["dim"], C["dim_g"] if len(C) else [])
+        zb = S.zscore(r["g"]["bright"], C["bright_g"] if len(C) else [])
         dG = r["g"]["delta"]
         exp_col = S.colour_expectation(dG) if np.isfinite(dG) else np.nan
         row = dict(name=name, variant=var, role=cfg["role"], dr3_id=cfg["dr3"], dr4_id=d4, dr4_id_via=how, split_year=round(t0, 3), gap_halfwidth=cfg["hw"],
@@ -290,7 +292,7 @@ def run_target(name, cfg):
                    z_dG=z["g"]["z"], z_dG_std=z["g"]["z_std"], z_dG_mad=z["g"]["z_mad"], z_dBP=z["bp"]["z"], z_dRP=z["rp"]["z"], z_dcol=z["col"]["z"],
                    n_comp=z["g"]["n_ref"], comp_tolerance=ctol, comp_dG_mean=z["g"]["ref_mean"], comp_dG_sd=z["g"]["ref_sd"],
                    largest_dim_G=r["g"]["dim"], largest_dim_year=r["g"]["dim_t"], largest_dim_nepochs=r["g"]["dim_n"], z_largest_dim=zd["z"],
-                   largest_brightening_G=r["g"]["bright"], verdict_G=S.verdict(z["g"]["z"], THR), **info)
+                   largest_brightening_G=r["g"]["bright"], z_largest_brightening=zb["z"], verdict_G=S.verdict(z["g"]["z"], THR), **info)
         rows[var] = row
         if var == "all":
             plot(name, cfg, ep, r, t0, C["dg"].values if len(C) else np.array([]), row)
