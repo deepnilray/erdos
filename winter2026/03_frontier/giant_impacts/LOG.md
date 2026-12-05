@@ -1,5 +1,21 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-05 (Claude): one-file DR4 flash pilot and real-data null: NOT READY for the full run
+Verdict: the pipeline runs on GitHub, but the threshold of 30 (from simulations) FAILS on real DR4 data: 5 of 121 stars pass
+forward and 5 of 121 pass on time-reversed light curves (the null), about 4 % each. At threshold 500 it is still 3 and 3.
+- VERIFIED (run 47506612392; flash/pilot.py; flash/pilot_results/): file 11156 of 33,470 (region 700302), 0.18 GB, 121
+  main-sequence stars (G < 17, parallax > 0.5 mas with S/N > 10). Total 22 s: download 5 s, star query 14 s, scoring 3 s.
+- VERIFIED: recovery of flashes injected into these real light curves is only 12 % (1 %, tau 300 d), 30 % (2 %, 300 d) and
+  14 % (5 %, 30 d), far below the simulations.
+- CONJECTURED cause: bad transits in the raw G series (no flag cleaning here) and a non-robust baseline scatter. Not tested.
+- Highest forward score: Gaia DR4 4063388608018566016 (score 1.4e5, A = 1.6, RUWE 1.87, reversed score 0). NOT a candidate:
+  the amplitude is far above the 1-10 % flash signature and it has not been vetted.
+- ESTIMATE from one file, which may not be typical: 33,470 x 22 s / 20 runners = about 10 h, about 6 TB read. Most of the
+  time is the star query (16 requests per file); a full run should prepare the star list in bulk to spare the ARI service.
+  The earlier assumption of 50-100 million stars is untested; this file would scale to only about 4 million.
+Next: clean transits (vari_epoch_flags, outlier-robust visits), rerun the null and injections on about 20 files spread over
+the sky, fix the threshold, then decide on the full run.
+
 ## 2026-12-05 (Claude, scheduled run): Gaia DR4 test of the candidates
 Verdict: candidate 1 shows NO optical dimming and NO companion signal, but it BRIGHTENED in the optical: G 0.14 mag brighter on
 2018-06-13, inside the infrared rise, then a 0.03-0.05 mag excess to the end of DR4 (2020.0). The J060000 control fired.
