@@ -26,10 +26,10 @@ TARGETS = {
 }
 
 
-def tap(url, q, tries=4):
+def tap(url, q, tries=4, timeout=300):
     for k in range(tries):
         try:
-            r = requests.post(url, data=dict(QUERY=q, LANG="ADQL", REQUEST="doQuery", FORMAT="csv"), timeout=300)
+            r = requests.post(url, data=dict(QUERY=q, LANG="ADQL", REQUEST="doQuery", FORMAT="csv"), timeout=timeout)
             if r.status_code == 200 and not r.text.lstrip().startswith("<"):
                 return pd.read_csv(io.StringIO(r.text))
             err = r.text[:300]
@@ -154,7 +154,8 @@ def dr4_id(dr3):
 
 
 NSS4 = ["nss_two_body_orbit", "nss_multiplicity", "nss_non_linear_spectro", "nss_vim_fl", "nss_resolved_pair", "nss_masses", "nss_epoch_flags",
-        "nss_two_body_orbit_supp", "nss_multiple_orbits", "optical_pair", "vari_compact_companion", "vari_eclipsing_binary", "vari_rotation_modulation", "vari_summary"]
+        "nss_two_body_orbit_supp", "nss_multiple_orbits", "vari_compact_companion", "vari_eclipsing_binary", "vari_rotation_modulation"]
+# vari_summary and optical_pair time out on the ARI service (verified), so they are not queried.
 
 
 def astro_info(dr3, d4):
@@ -165,16 +166,18 @@ def astro_info(dr3, d4):
     b = tap(ESA, f"SELECT ruwe,astrometric_excess_noise,non_single_star,phot_variable_flag,phot_g_mean_mag,ipd_frac_multi_peak FROM gaiadr3.gaia_source WHERE source_id={dr3}")
     if b is not None and len(b):
         for k, v in b.iloc[0].items(): info["dr3_" + k] = v
-    nss = []
-    for t in NSS4:
-        n = tap(ARI, f"SELECT * FROM gaiadr4.{t} WHERE source_id={d4}")
-        if n is not None and len(n):
-            st = n["solution_type"].iloc[0] if "solution_type" in n.columns else ""
-            nss.append(f"{t}({len(n)} row{'s' if len(n) > 1 else ''}{',' + str(st) if st != '' else ''})")
-    info["dr4_nss_tables"] = ";".join(nss) if nss else "none"
+    from concurrent.futures import ThreadPoolExecutor
+    def q4(t):
+        n = tap(ARI, f"SELECT * FROM gaiadr4.{t} WHERE source_id={d4}", tries=1, timeout=40)
+        if n is None: return f"{t}(QUERY FAILED/TIMEOUT)"
+        if not len(n): return None
+        st = n["solution_type"].iloc[0] if "solution_type" in n.columns else ""
+        return f"{t}({len(n)} rows" + (f",{st}" if st != "" else "") + ")"
+    with ThreadPoolExecutor(6) as ex:
+        nss = [x for x in ex.map(q4, NSS4) if x]
     n3 = []
     for t in ("nss_two_body_orbit", "nss_acceleration_astro", "nss_non_linear_spectro", "nss_vim_fl"):
-        n = tap(ESA, f"SELECT * FROM gaiadr3.{t} WHERE source_id={dr3}", tries=2)
+        n = tap(ESA, f"SELECT * FROM gaiadr3.{t} WHERE source_id={dr3}", tries=2, timeout=60)
         if n is not None and len(n): n3.append(f"{t}({len(n)})")
     info["dr3_nss_tables"] = ";".join(n3) if n3 else "none"
     return info
