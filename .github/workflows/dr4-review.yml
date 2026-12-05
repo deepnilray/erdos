@@ -1,0 +1,39 @@
+name: dr4-review
+on:
+  push:
+    paths: ["winter2026/03_frontier/giant_impacts/review/**"]
+  workflow_dispatch:
+concurrency:
+  group: dr4-review-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  review:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy pandas pyarrow requests fsspec aiohttp skypatrol
+      - name: run review
+        run: |
+          set -o pipefail
+          cd winter2026/03_frontier/giant_impacts/review
+          mkdir -p results
+          REVIEW_CACHE="$RUNNER_TEMP/dr4cache" timeout 6600 python -u review.py 2>&1 | tee results/run.log
+      - name: commit results
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add winter2026/03_frontier/giant_impacts/review/results
+          git commit -m "dr4-review: results of run ${{ github.run_id }} [skip ci]
+
+          Co-Authored-By: Claude <noreply@anthropic.com>" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort 2>/dev/null; sleep $((i*5))
+          done
+          exit 1
