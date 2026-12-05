@@ -1,0 +1,34 @@
+name: flash-pilot
+on:
+  push:
+    branches: [claude/winter-2026-plan]
+    paths: ["winter2026/03_frontier/giant_impacts/flash/pilot.py", ".github/workflows/flash-pilot.yml"]
+  workflow_dispatch:
+concurrency:
+  group: flash-pilot
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  pilot:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        working-directory: winter2026/03_frontier/giant_impacts/flash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy pandas matplotlib requests pyarrow fsspec aiohttp
+      - run: mkdir -p pilot_results && python -u pilot.py 2>&1 | tee pilot_results/run.log
+        shell: bash
+      - name: commit results
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add winter2026/03_frontier/giant_impacts/flash/pilot_results
+          git commit -m "flash pilot: results of run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin claude/winter-2026-plan && git push origin HEAD:claude/winter-2026-plan && break; sleep 5; done
