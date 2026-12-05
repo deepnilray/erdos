@@ -14,7 +14,7 @@ from dr4check import tap, ARI, BULK
 OUT = os.path.join(HERE, "pilot_results")
 COLS = ["source_id", "g_obs_time", "g_mag", "g_flux_over_error"]
 THR = 30.0
-INJ = [(0.01, 300.0), (0.02, 300.0), (0.05, 30.0)]   # (fractional amplitude, decay time in days)
+INJ = [(0.01, 300.0), (0.02, 300.0), (0.05, 30.0), (0.05, 300.0)]   # (fractional amplitude, decay time in days)
 
 def lightcurve(d):
     t, m, f = (d[c].to_numpy(float) for c in COLS[1:])
@@ -24,8 +24,8 @@ def lightcurve(d):
 def work(item):
     sid, t, m, e, inject = item
     r = score_lc(t, m, e); rev = score_lc(-t, m, e)
-    row = dict(source_id=sid, rev_score=rev["score"], **r)
-    if inject:
+    row = dict(source_id=sid, rev_score=rev["score"], rev_A=rev.get("A", 0.0), **r)
+    if inject and np.ptp(t) > 500:
         rng = np.random.default_rng(sid % (2**32))
         for A, tau in INJ:
             t0 = rng.uniform(t.min() + 300, t.max() - 200)
