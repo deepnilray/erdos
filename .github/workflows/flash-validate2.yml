@@ -1,0 +1,55 @@
+name: flash-validate2
+on:
+  push:
+    branches: [claude/winter-2026-plan]
+    paths: ["winter2026/03_frontier/giant_impacts/flash/validate2.py", ".github/workflows/flash-validate2.yml"]
+  workflow_dispatch:
+concurrency:
+  group: flash-validate2
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  shard:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {k: [0, 1]}
+    defaults:
+      run:
+        working-directory: winter2026/03_frontier/giant_impacts/flash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy pandas requests pyarrow fsspec aiohttp
+      - run: set -o pipefail; rm -rf validate2_results; mkdir -p validate2_results && python -u validate2.py shard ${{ matrix.k }} 2 2>&1 | tee validate2_results/run${{ matrix.k }}.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "shard${{ matrix.k }}", path: winter2026/03_frontier/giant_impacts/flash/validate2_results}
+  gate:
+    needs: shard
+    if: ${{ !cancelled() && needs.shard.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: claude/winter-2026-plan}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy pandas requests pyarrow fsspec aiohttp
+      - run: rm -rf winter2026/03_frontier/giant_impacts/flash/validate2_results
+      - uses: actions/download-artifact@v4
+        with: {path: winter2026/03_frontier/giant_impacts/flash/validate2_results, merge-multiple: true}
+      - run: cd winter2026/03_frontier/giant_impacts/flash && python -u validate2.py gate
+      - name: commit results
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add winter2026/03_frontier/giant_impacts/flash/validate2_results
+          git commit -m "flash validate2: results of run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin claude/winter-2026-plan && git push origin HEAD:claude/winter-2026-plan && exit 0; git rebase --abort 2>/dev/null; sleep 5; done; exit 1
