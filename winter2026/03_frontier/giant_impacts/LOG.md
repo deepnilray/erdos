@@ -1,5 +1,20 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-06, 09:55 UTC (Claude): flash validation 2 (score v2): GATE FAILED a second time; search NOT workable as designed
+Verdict: STOP. Two differently designed scores failed the pre-fixed gate on real DR4 data. Recovery of injected 5 %, tau 300 d
+flashes is 24 % with score v2 (needed >= 50 %); 5 %/30 d is 5.6 %, 2 %/300 d is 1.7 %. Worst news: the real-data noise floor
+cannot be pushed low enough by rescaling alone.
+- VERIFIED (run 47631057013; flash/validate2_results/gate.json; 39/40 new files, 40,437 stars; flash2.py, gate in validate2.py header
+  fixed before the run): threshold 300 (lowest of the grid with reversed passes <= 0.1 % on even files). Odd files: forward 0.087 %,
+  reversed 0.075 %, so no excess of flash-shaped over time-reversed events (reversed limit 0.3 % met).
+- VERIFIED: candidate 1 passes with score v2 (617.6, A 0.116, exc 6.8, 10 post visits > 3 sigma). Re-test of a known star, not a blind find.
+- Improvement over v1 (recovery 3.3 % -> 24 %, threshold 10,000 -> 300) is real but far short of the 50 % needed.
+- CONJECTURED: remaining stars have red noise / flares / rotation on visit timescales that a quadratic trend and robust visit scatter
+  do not absorb; 5 % flashes are only recoverable for the quietest stars. Not tested.
+Exact next step (needs Deepnil's decision, nothing launched): either accept a search restricted to quiet stars with a gate
+re-fixed for that (a third design, outside this task's rule), or drop the blind search and keep vetting candidate 1.
+No full-search workflow was written or launched. No candidates, nothing sealed.
+
 ## 2026-12-05, 21:22 UTC (Claude): 40-file DR4 flash validation: GATE FAILED, full search not ready
 Verdict: with the pre-fixed rules the search is far too insensitive: recovery of injected 5 %, tau 300 d flashes is 3.3 %
 (needed >= 50 %). Cleaning transits did not fix it.
