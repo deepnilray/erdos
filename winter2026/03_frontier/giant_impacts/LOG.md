@@ -1,5 +1,14 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-18, 10:50 UTC (Claude, scheduled run): re-check of the candidate 1 fixes list
+Verdict: the optical step of candidate 1 (-0.042 mag, 19/19 later visits brighter) STILL STANDS after fixes (a) and (b), which were already done on 5 Dec (restat.py: per-visit medians, bootstrap by visit, own pre-onset variability; the z = -26 stays withdrawn). The 0.14 mag spike is NOT supported as a statistic: it is ONE visit (3 transits in 6 h), below the ">= 4 epochs from >= 2 visits" rule. No "no companion" claim is allowed yet: NSS rerun launched, result pending.
+- VERIFIED: results/summary.csv (8,350 bytes) and results_cloud/summary.csv (3,938 bytes) are non-empty; run 47498647696 was cancelled, nothing overwritten.
+- VERIFIED (5 Dec review, review/): same-CCD comparison stars 0 of 612 show the step; scan angle, neighbours, centroids pass. Not redone.
+- CONJECTURED: cause. OCCUPIED status: no optical report found, but see limits.
+- Prior art for a 2018 optical brightening (fresh agent, ~6 searches): nothing found by Gaia ID in web or alphaXiv. SIMBAD, VSX, ASAS-SN Sky Patrol, ATLAS, TESS, ADS could NOT be queried (access refused / not tried), so this is "not found in what was searchable", NOT "unreported". Papers worth a table grep: arXiv:2205.02239, 2501.14058, 2507.07174.
+- NSS: dr4_check/nss/nss.py + .github/workflows/dr4-nss.yml (async TAP, per-query results written as they finish, failures never reported as "0 rows"); code reviewed by a fresh Sonnet agent, 4 errors fixed before launch. Output: dr4_check/nss/results/nss.txt.
+Exact next step: read nss.txt; someone with a browser runs SIMBAD, VSX and ASAS-SN Sky Patrol for the star; then a spectrum.
+
 ## 2026-12-06, 09:55 UTC (Claude): flash validation 2 (score v2): GATE FAILED a second time; search NOT workable as designed
 Verdict: STOP. Two differently designed scores failed the pre-fixed gate on real DR4 data. Recovery of injected 5 %, tau 300 d
 flashes is 24 % with score v2 (needed >= 50 %); 5 %/30 d is 5.6 %, 2 %/300 d is 1.7 %. Worst news: the real-data noise floor
