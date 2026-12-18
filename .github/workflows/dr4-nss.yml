@@ -1,0 +1,30 @@
+name: dr4-nss
+on:
+  push:
+    paths: ["winter2026/03_frontier/giant_impacts/dr4_check/nss/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  nss:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas requests
+      - shell: bash
+        run: cd winter2026/03_frontier/giant_impacts/dr4_check/nss && python -u nss.py 2>&1 | tee run.log
+      - name: commit results
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add winter2026/03_frontier/giant_impacts/dr4_check/nss
+          git commit -m "dr4-nss: results of run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort 2>/dev/null; sleep $((i*5))
+          done
+          exit 1
