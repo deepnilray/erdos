@@ -1,5 +1,11 @@
 # Giant-impact afterglow hunt: log
 
+## 2026-12-18, 12:00 UTC (Claude, scheduled check): NSS rerun FAILED, no companion claim possible
+Verdict: all 12 NSS queries (3 tables x 4 stars) failed; the ARI TAP service did not answer even the async job-creation POST (read timeout 60 s). Nothing was learned about companions. Candidate 1 "no companion" stays UNCHECKED.
+- VERIFIED: run 50277603248 finished "success" but dr4_check/nss/results/nss.txt holds 12 lines "QUERY FAILED ... Read timed out" and no row counts.
+- CONJECTURED: ARI is overloaded or these tables are too slow for it; not tested whether the ESA archive carries DR4 NSS tables.
+Exact next step: retry later with a longer create timeout (>= 300 s) and, if it still fails, ask ARI/ESA support; not urgent, so deferred.
+
 ## 2026-12-18, 10:50 UTC (Claude, scheduled run): re-check of the candidate 1 fixes list
 Verdict: the optical step of candidate 1 (-0.042 mag, 19/19 later visits brighter) STILL STANDS after fixes (a) and (b), which were already done on 5 Dec (restat.py: per-visit medians, bootstrap by visit, own pre-onset variability; the z = -26 stays withdrawn). The 0.14 mag spike is NOT supported as a statistic: it is ONE visit (3 transits in 6 h), below the ">= 4 epochs from >= 2 visits" rule. No "no companion" claim is allowed yet: NSS rerun launched, result pending.
 - VERIFIED: results/summary.csv (8,350 bytes) and results_cloud/summary.csv (3,938 bytes) are non-empty; run 47498647696 was cancelled, nothing overwritten.
